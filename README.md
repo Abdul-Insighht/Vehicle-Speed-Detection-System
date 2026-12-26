@@ -1,36 +1,39 @@
 # Real-Time Vehicle Speed Detection System (YOLO11 + Perspective Transform)
 
-Automated traffic speed estimation pipeline using **YOLO11 (`yolo11n.pt`)**, **Supervision (`sv`)** multi-object tracking, and **OpenCV perspective transformation** (`app.py`, `main.py`, `ptc.py`, `speed/`).
+Automated traffic speed estimation system using **YOLO11**, multi-object tracking, and **OpenCV perspective transformation** to compute real-world vehicle speeds in km/h from monocular traffic video.
 
-## What Makes It Different
-- **Perspective-Calibrated Speed Math**: Instead of naive pixel-per-frame heuristics that fail under camera tilt, `app.py` and `main.py` project a 4-point road polygon (`SOURCE`) onto a metric bird's-eye rectangle (`TARGET_WIDTH=25m`, `TARGET_HEIGHT=250m`) via `cv2.getPerspectiveTransform`, computing speed in km/h from real-world displaced meters over `fps`.
-- **Temporal Smoothing**: Buffers per-track vertical positions in `deque` structures to reduce bounding-box jitter.
+## Overview
+Naive pixel-per-frame speed estimation breaks down under camera tilt and perspective foreshortening. This system maps a calibrated 4-point road polygon onto a metric bird's-eye plane (`25m x 250m`) and tracks per-vehicle displacement over video frame rate to estimate accurate speeds.
 
-## Pipeline Architecture
+## Key Features & What Makes It Different
+- **Perspective-Calibrated Speed Estimation**: Transforms angled traffic-camera coordinates into a metric top-down grid via `cv2.getPerspectiveTransform`, correcting perspective distortion.
+- **Temporal Displacement Smoothing**: Buffers per-track positions in sliding queues to suppress bounding-box jitter across frames.
+
+## System Pipeline
 ```mermaid
 flowchart LR
-  A["Traffic Video (vehicles1280x720.mp4)"] --> B["YOLO11 Detection + Supervision ByteTrack"]
-  B --> C["Perspective Transform (SOURCE Polygon -> 25m x 250m Bird's-Eye)"]
-  C --> D["Track Deque Displacement / FPS -> km/h Overlay"]
+  A["Traffic Video Stream"] --> B["YOLO11 Detection & ByteTrack"]
+  B --> C["Perspective Transform (25m x 250m Bird's-Eye)"]
+  C --> D["Temporal Displacement / FPS -> km/h Overlay"]
 ```
 
 ## Results
-Real-time speed annotations and sample outputs are written to video under `outputs/` and `speed/data/`; quantitative ground-truth radar error metrics are not logged in the repository.
+Real-time speed annotations and sample outputs are written to video under `outputs/`; quantitative ground-truth radar error metrics are not logged in the repository.
 
 ## Project Structure
 ```
 Vehicle-Speed-Detection-System/
-├── app.py                  # YOLO11 + Supervision perspective-transformed speed estimator
+├── app.py                  # Perspective-transformed speed estimator
 ├── main.py                 # Extended polygon configuration speed estimator
-├── ptc.py                  # Speed estimation script using speed.utilits helpers
+├── ptc.py                  # Speed estimation using utility helpers
 ├── test.py                 # Centroid-based pixel-to-meter prototype
 ├── yolo11n.pt              # Pretrained YOLO11 nano weights
-├── speed/                  # Utilities, sample video (vehicles1280x720.mp4), notebooks & visuals
+├── speed/                  # Utilities, sample video, notebooks & visuals
 └── requirements.txt
 ```
 
 ## Tech Stack
-Python · Ultralytics YOLO11 · Supervision (`sv`) · OpenCV · NumPy
+Python · Ultralytics YOLO11 · Supervision · OpenCV · NumPy
 
 ## Installation & Usage
 ```bash
