@@ -1,87 +1,18 @@
-﻿<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Vehicle%20Speed%20Detection%20System&fontSize=32&fontColor=ffffff&animation=twinkling&fontAlignY=35"/>
-</div>
+# Real-Time Vehicle Speed Detection System (YOLO11 + Perspective Transform)
 
-# Vehicle-Speed-Detection-System
+Automated traffic speed estimation system using **YOLO11** (`yolo11n.pt`), multi-object tracking, and camera perspective transformation (`app.py`, `main.py`, `ptc.py`, `speed/`).
 
-Real-time vehicle speed detection system using YOLO11 with perspective transform for accurate speed estimation.
+## Uniqueness & Key Capabilities
+- **Perspective-Calibrated Speed Estimation**: Maps 2D pixel displacements into real-world road distances via perspective transformation (`ptc.py`), eliminating camera-angle distortion.
+- **Interactive Monitoring**: Includes a web interface (`app.py`) and annotated video outputs (`outputs/`).
 
----
-
-## Project Status: âœ… COMPLETE & READY FOR DEPLOYMENT
-
-![GitHub stars](https://img.shields.io/github/stars/Abdul-Insighht/=social)
-![GitHub forks](https://img.shields.io/github/forks/Abdul-Insighht/=social)
-
----
-
-## ðŸ› ï¸ Tech Stack
-
-```
-Python, YOLO11, OpenCV, NumPy, Ultralytics
-```
-
----
-
-## ðŸš€ Getting Started
-
-1. **Clone the repository**
+## Quick Start
 ```bash
 git clone https://github.com/Abdul-Insighht/Vehicle-Speed-Detection-System.git
 cd Vehicle-Speed-Detection-System
-```
-
-2. **Install dependencies**
-```bash
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-3. **Run the project**
-```bash
-python main.py
-```
-
----
-
-## â­ Quick Links
-
-â­ [Star this repo](https://github.com/Abdul-Insighht/Vehicle-Speed-Detection-System) â€¢ ðŸ› [Report Bug](https://github.com/Abdul-Insighht/Vehicle-Speed-Detection-System/issues) â€¢ ðŸ’¡ [Request Feature](https://github.com/Abdul-Insighht/Vehicle-Speed-Detection-System/issues)
-
----
-
-Made with â¤ï¸ using Python & AI Technologies â€” Demonstration by **Abdul-Insighht** - Data Science Specialist | AI Agent & Agentic AI Developer
-
----
-
-## ðŸ‘¤ Author
-
-<table>
-<tr>
-<td>
-
-**Hafiz Abdul Rehman**  
-[Abdul-Insighht](https://github.com/Abdul-Insighht) Â· he/him  
-**Data Science Specialist | AI Agent & Agentic AI Developer**
-
-[![GitHub](https://img.shields.io/badge/GitHub-Abdul--Insighht-181717?style=flat-square&logo=github)](https://github.com/Abdul-Insighht)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
-
-</td>
-</tr>
-</table>
-
----
-
-## ðŸ“„ License
-
-This project is licensed under the **MIT License**.
-
----
-
-<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer"/>
-</div>
-
-<div align="center">
-  <sub>â­ï¸ From <a href="https://github.com/Abdul-Insighht">Abdul-Insighht</a> â€” Passionate about AI, ML, and solving real-world problems</sub>
-</div>
+## Author
+**Hafiz Abdul Rehman** — [GitHub](https://github.com/Abdul-Insighht) · [LinkedIn](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
