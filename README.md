@@ -1,5 +1,10 @@
 # Real-Time Vehicle Speed Detection System (YOLO11 + Perspective Transform)
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![YOLO11](https://img.shields.io/badge/Ultralytics-YOLO11-00FFFF)](https://github.com/ultralytics/ultralytics)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+
 Automated traffic speed estimation system using **YOLO11**, multi-object tracking, and **OpenCV perspective transformation** to compute real-world vehicle speeds in km/h from monocular traffic video.
 
 ## Overview
